@@ -1,10 +1,11 @@
 import { crearMono, crearPapel, crearTallo } from "./envoltorio";
 import { dibujarFondo } from "./fondo";
+import { iniciarMusica } from "./musica";
 import { crearRamo } from "./ramo";
 import { dibujarRamo } from "./render";
 
 const TEXTO_ARRIBA = "PARA TI";
-const VELOCIDAD_GIRO = 0.3;
+const VELOCIDAD_GIRO = 0.2;
 const SENSIBILIDAD = 0.008;
 const INCLINACION_MIN = -0.2;
 const INCLINACION_MAX = 0.9;
@@ -77,4 +78,5 @@ function cuadro(ms: number): void {
 
 window.addEventListener("resize", ajustarTamano);
 ajustarTamano();
+iniciarMusica();
 requestAnimationFrame(cuadro);

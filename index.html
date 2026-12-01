@@ -7,10 +7,19 @@
     <style>
       html, body { margin: 0; height: 100%; background: #0b0b0f; overflow: hidden; }
       canvas { display: block; width: 100%; height: 100%; cursor: grab; touch-action: none; }
+      #musica {
+        position: fixed; right: 16px; bottom: 16px; width: 44px; height: 44px;
+        border-radius: 50%; border: 1px solid rgba(255, 190, 215, 0.5);
+        background: rgba(20, 10, 30, 0.55); color: rgba(255, 190, 215, 0.7);
+        font-size: 20px; cursor: pointer;
+      }
+      #musica.activo { color: #fff; background: rgba(255, 125, 170, 0.45); }
+      #musica[hidden] { display: none; }
     </style>
   </head>
   <body>
     <canvas id="lienzo"></canvas>
+    <button id="musica" aria-label="Activar música" hidden>♪</button>
     <script type="module" src="/src/main.ts"></script>
   </body>
 </html>

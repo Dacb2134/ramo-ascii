@@ -1,2 +1,5 @@
 node_modules
 dist
+
+# audio con derechos de autor: solo local, nunca en el repo publico
+public/musica.*
