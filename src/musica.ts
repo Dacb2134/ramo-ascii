@@ -1,22 +1,10 @@
-const VOLUMEN = 0.3;
-const SEGUNDOS_ENTRADA = 2;
 const EVENTOS_GESTO = ["pointerdown", "keydown"];
 
-// el botón solo aparece si public/musica.mp3 existe; intenta sonar al cargar y, si el navegador lo bloquea, suena con el primer gesto
+// intenta sonar apenas carga; si el navegador lo bloquea, suena con el primer gesto. El volumen lo maneja el dispositivo
 export function iniciarMusica(): void {
   const boton = document.getElementById("musica") as HTMLButtonElement;
   const audio = new Audio("./musica.mp3");
   audio.loop = true;
-  audio.preload = "auto";
-
-  let temporizador = 0;
-  function subirVolumen(): void {
-    window.clearInterval(temporizador);
-    temporizador = window.setInterval(() => {
-      audio.volume = Math.min(VOLUMEN, audio.volume + VOLUMEN / (SEGUNDOS_ENTRADA * 20));
-      if (audio.volume >= VOLUMEN) window.clearInterval(temporizador);
-    }, 50);
-  }
 
   function marcar(suena: boolean): void {
     boton.classList.toggle("activo", suena);
@@ -35,11 +23,9 @@ export function iniciarMusica(): void {
   }
 
   function sonar(): Promise<void> {
-    audio.volume = 0;
     return audio.play().then(() => {
       esperarGesto(false);
       marcar(true);
-      subirVolumen();
     });
   }
 
@@ -50,8 +36,7 @@ export function iniciarMusica(): void {
     marcar(false);
   });
 
-  audio.addEventListener("loadedmetadata", () => {
-    boton.hidden = false;
-    sonar().catch(() => esperarGesto(true));
-  });
+  audio.addEventListener("loadedmetadata", () => (boton.hidden = false));
+  audio.addEventListener("error", () => esperarGesto(false));
+  sonar().catch(() => esperarGesto(true));
 }
